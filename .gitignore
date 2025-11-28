@@ -14,5 +14,11 @@ node_modules/
 .env.test
 .env.backup
 
-
 logs/
+
+
+#   "dev": "pm2 start ecosystem.config.js --env development",
+#   "build": "tsc",
+#   "start": "pm2 start ecosystem.config.js --env production",
+#   "stop": "pm2 stop all",
+#   "restart": "pm2 restart all"
