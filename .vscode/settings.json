@@ -1,0 +1,20 @@
+{
+  "editor.guides.highlightActiveBracketPair": true,
+
+  "editor.guides.bracketPairs": "active",
+  "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+  "editor.bracketPairColorization.enabled": true,
+
+  "eslint.enable": true,
+  "eslint.run": "onType",
+
+  "eslint.validate": ["javascript", "javascriptreact"],
+
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+
+  "editor.formatOnSave": false,
+  "files.eol": "\n",
+  "eslint.useFlatConfig": true // Set to true if using flat config : means .eslintrc.json is not used Ex: ESLint v8.21.0 and above
+}
