@@ -1,3 +1,4 @@
+const envConfig = require("./env.config");
 
 
 // Helper function to build retry queue configurations
@@ -30,9 +31,28 @@ function buildQueue({ name, version, retriesDelays = [], dlq = false }) {
   };
 }
 
+const buildQueueBase = ({ value }) => {
+    let name = ""
+
+    if (envConfig.NODE_ENV === 'production') {
+        name = `prod-${value}`;
+    } else if (envConfig.NODE_ENV === 'development') {
+        name = `dev-${value}`;
+    } else {
+        throw new Error("Invalid Environment");
+    }
+
+    return name;
+}
+
+const queueVersion = `v${envConfig.RABBITMQ_QUEUE_VERSION || '1'}`;
+const notificationBaseName = buildQueueBase({ value: envConfig.RABBITMQ_NOTIFICATION });
+
+// EX : {env}-{service}-{module}-{version}-{type}
+// EX : dev-dispute-notification-v1-main-queue
 
 // build queues
-const notification = buildQueue({ name: "template-notification", version: "v1", retriesDelays: [3000, 10000], dlq: true });
+const notification = buildQueue({ name: notificationBaseName, version: queueVersion, retriesDelays: [3000, 10000], dlq: true });
 // const webhook = buildQueue({ name: "template-webhook", version: "v1", retriesDelays: [], dlq: false });
 
 

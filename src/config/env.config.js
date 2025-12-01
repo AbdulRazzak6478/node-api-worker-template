@@ -51,6 +51,7 @@ const NODE_ENV = getEnv("NODE_ENV", "development");
 const PORT = getEnv("PORT", "4001");
 
 const RABBITMQ_URL = getEnv("RABBITMQ_URL", "amqp://guest:guest@localhost:5672");
+const RABBITMQ_NOTIFICATION = getEnv("RABBITMQ_NOTIFICATION", "dispute-notification");
 
 
 // just add it
@@ -59,7 +60,8 @@ const envConfig = {
     NODE_ENV,
     PORT,
 
-    RABBITMQ_URL
+    RABBITMQ_URL,
+    RABBITMQ_NOTIFICATION
 }
 
 module.exports = envConfig;
